@@ -1,0 +1,53 @@
+name: Update Sponsors SVG
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check token availability
+        id: check_token
+        env:
+          SPONSORKIT_GITHUB_TOKEN: ${{ secrets.SPONSORKIT_GITHUB_TOKEN }}
+        run: |
+          if [ -z "$SPONSORKIT_GITHUB_TOKEN" ]; then
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+            echo "SPONSORKIT_GITHUB_TOKEN secret not set yet; keeping default sponsors.svg banner."
+          else
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.check_token.outputs.has_token == 'true'
+        with:
+          node-version: '22'
+      - name: Generate sponsors.svg with sponsorkit
+        if: steps.check_token.outputs.has_token == 'true'
+        env:
+          SPONSORKIT_GITHUB_TOKEN: ${{ secrets.SPONSORKIT_GITHUB_TOKEN }}
+        run: |
+          npm init -y >/dev/null
+          npm pkg set type="module"
+          npm install sponsorkit
+          npx sponsorkit
+      - name: Commit updated sponsors.svg
+        if: steps.check_token.outputs.has_token == 'true'
+        run: |
+          if git diff --quiet sponsors.svg; then
+            echo "No sponsor changes."
+            exit 0
+          fi
+          if [ -s sponsors.svg ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add sponsors.svg
+            git commit -m "chore(sponsors): update sponsors.svg"
+            git push
+          fi
