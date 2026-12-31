@@ -2,6 +2,6 @@
   <rect x="1.5" y="1.5" width="797" height="105" rx="14" fill="#0f172a" fill-opacity="0.04" stroke="#64748b" stroke-opacity="0.32" stroke-width="1.5"/>
   <circle cx="56" cy="54" r="24" fill="#ea4aaa" fill-opacity="0.14"/>
   <path d="M56 65.2l-1.45-1.32C49.4 59.21 46 56.12 46 52.35 46 49.26 48.42 46.85 51.5 46.85c1.74 0 3.41.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.41 5.5 5.5 0 3.77-3.4 6.86-8.55 11.54L56 65.2z" fill="#ea4aaa"/>
-  <text x="98" y="47" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#64748b">Support Open-Source Flutter Development — Become a Sponsor</text>
-  <text x="98" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#64748b" fill-opacity="0.88">Enterprise ($150/mo)  •  Pro Backer ($25/mo)  •  Community Supporter ($5/mo)  —  github.com/sponsors/najiezzeldien</text>
+  <text x="98" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#64748b">Support Open-Source Flutter Development — Become a Sponsor</text>
+  <text x="98" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#64748b" fill-opacity="0.88">Enterprise ($150/mo) • Pro Backer ($25/mo) • Community ($5/mo) — github.com/sponsors/najiezzeldien</text>
 </svg>
